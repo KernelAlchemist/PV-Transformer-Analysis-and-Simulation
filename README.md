@@ -230,25 +230,9 @@ This provides a circuit-level check of the loss model at selected loading condit
 **Course:** EEE 3003 — Electromechanical Energy Conversion  
 **Lecturer:** Rıdvan Keskin  
 **Institution:** Muğla Sıtkı Koçman University  
-**Project proposal date:** 9 December 2026
 
 ---
 
-## 🚧 Project Status
-
-This repository describes the project proposal and its mathematical and simulation methodology. The final comparative results, plots, and validation measurements can be added as the implementation is completed.
-
-Suggested additions for a complete project repository:
-
-- [ ] Python source code and dependency list
-- [ ] PVGIS input data or instructions for obtaining it
-- [ ] Proteus ISIS schematic
-- [ ] Hourly loss and efficiency plots
-- [ ] Daily and annual comparison of Cases A, B, and D
-- [ ] Proteus measurement results
-- [ ] Economic payback comparison
-
----
 
 <div align="center">
 
@@ -256,5 +240,4 @@ Suggested additions for a complete project repository:
 
 *Transformer energy-efficiency analysis for grid-connected photovoltaic generation.*
 
-</div>
-```[cite: 1]
+</div>S
