@@ -240,4 +240,4 @@ This provides a circuit-level check of the loss model at selected loading condit
 
 *Transformer energy-efficiency analysis for grid-connected photovoltaic generation.*
 
-</div>S
+</div>
