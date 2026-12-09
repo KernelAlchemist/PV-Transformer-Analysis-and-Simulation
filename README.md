@@ -70,73 +70,73 @@ The model uses the hourly PV AC output to calculate transformer loading and ener
 
 The inverter output is limited by its AC power rating. The transformer loading factor is therefore defined as:
 
-\[
+$$
 k(t)=\frac{\min\left(P_{\mathrm{PV,AC}}(t),P_{\mathrm{inv,max}}\right)}{S_r}
-\]
+$$
 
 Where:
 
-- \(P_{\mathrm{PV,AC}}(t)\): PV plant AC output at hour \(t\)
-- \(P_{\mathrm{inv,max}}\): Maximum inverter AC output (1,000 kW)
-- \(S_r\): Transformer rated apparent power
+- $P_{\mathrm{PV,AC}}(t)$: PV plant AC output at hour $t$
+- $P_{\mathrm{inv,max}}$: Maximum inverter AC output (1,000 kW)
+- $S_r$: Transformer rated apparent power
 
 ### 2. Transformer losses
 
 Total transformer losses consist of constant core losses and load-dependent copper losses:
 
-\[
+$$
 P_{\mathrm{loss}}(t)=P_{\mathrm{core}}+k(t)^2P_{\mathrm{cu}}
-\]
+$$
 
 Where:
 
-- \(P_{\mathrm{core}}\): No-load core losses
-- \(P_{\mathrm{cu}}\): Rated-load copper losses
-- \(k(t)\): Per-unit transformer loading
+- $P_{\mathrm{core}}$: No-load core losses
+- $P_{\mathrm{cu}}$: Rated-load copper losses
+- $k(t)$: Per-unit transformer loading
 
 ### 3. Instantaneous efficiency
 
-For a power factor of \(\cos\varphi\), instantaneous efficiency is calculated as:
+For a power factor of $\cos\varphi$, instantaneous efficiency is calculated as:
 
-\[
+$$
 \eta(t)=
 \frac{k(t)S_r\cos\varphi}
 {k(t)S_r\cos\varphi+P_{\mathrm{core}}+k(t)^2P_{\mathrm{cu}}}
-\]
+$$
 
 ### 4. Maximum-efficiency loading point
 
 Maximum efficiency occurs when the variable copper loss equals the constant core loss:
 
-\[
+$$
 P_{\mathrm{core}}=k_{\mathrm{opt}}^2P_{\mathrm{cu}}
-\]
+$$
 
 Thus, the optimum per-unit loading is:
 
-\[
+$$
 \boxed{k_{\mathrm{opt}}=\sqrt{\frac{P_{\mathrm{core}}}{P_{\mathrm{cu}}}}}
-\]
+$$
 
 ### 5. All-day and annual energy efficiency
 
 Energy efficiency is evaluated over the full assessment period, accounting for energy delivered and energy lost:
 
-\[
+$$
 \eta_{\mathrm{period}}=
 \frac{E_{\mathrm{out}}}
 {E_{\mathrm{out}}+
 N P_{\mathrm{core}}+
 \displaystyle\sum_{t=1}^{N} k(t)^2P_{\mathrm{cu}}\Delta t}
-\]
+$$
 
 Where:
 
-- \(E_{\mathrm{out}}\): Total energy delivered during the period
-- \(N\): Number of hourly intervals (24 for a daily evaluation; 8,760 for an annual evaluation)
-- \(\Delta t\): Time interval (1 hour)
-- \(P_{\mathrm{core}}\): Constant core loss
-- \(P_{\mathrm{cu}}\): Rated-load copper loss
+- $E_{\mathrm{out}}$: Total energy delivered during the period
+- $N$: Number of hourly intervals (24 for a daily evaluation; 8,760 for an annual evaluation)
+- $\Delta t$: Time interval (1 hour)
+- $P_{\mathrm{core}}$: Constant core loss
+- $P_{\mathrm{cu}}$: Rated-load copper loss
 
 For annual evaluation, the summation covers the full 8,760-hour year. Nighttime hours are included, so core losses continue to contribute even when PV generation is zero.
 
@@ -144,11 +144,11 @@ For annual evaluation, the summation covers the full 8,760-hour year. Nighttime 
 
 For Proteus ISIS verification, the transformer parameters are converted to a per-phase basis:
 
-\[
+$$
 R_c=\frac{V_{\mathrm{ph}}^2}{P_{\mathrm{core}}/3}
 \qquad
 R_{\mathrm{eq}}=\frac{P_{\mathrm{cu}}/3}{I_{\mathrm{ph}}^2}
-\]
+$$
 
 These relations are used to represent the core-loss and copper-loss components in the equivalent circuit.
 
@@ -167,9 +167,9 @@ The Python model is designed to:
 - Generate load-duration curves.
 - Evaluate sensitivity over:
 
-\[
+$$
 \frac{P_{\mathrm{core}}}{P_{\mathrm{cu}}}\in[0.05,\;0.40]
-\]
+$$
 
 - Compare the three transformer configurations.
 - Evaluate daily and annual energy efficiency.
@@ -191,10 +191,10 @@ Five operating points are evaluated:
 
 Per-phase wattmeter measurements are used to observe:
 
-- \(P_{\mathrm{IN}}\): Input active power
-- \(P_{\mathrm{CORE}}\): Core-loss component
-- \(P_{\mathrm{CU}}\): Copper-loss component
-- \(P_{\mathrm{OUT}}\): Output active power
+- $P_{\mathrm{IN}}$: Input active power
+- $P_{\mathrm{CORE}}$: Core-loss component
+- $P_{\mathrm{CU}}$: Copper-loss component
+- $P_{\mathrm{OUT}}$: Output active power
 
 This provides a circuit-level check of the loss model at selected loading conditions.
 
@@ -216,7 +216,7 @@ This provides a circuit-level check of the loss model at selected loading condit
 - **Annual evaluation window:** 8,760 hours
 - **Inverter AC output limit:** 1,000 kW
 - **Transformer alternatives:** 1,000 kVA standard, 1,000 kVA amorphous-core, and 1,250 kVA standard
-- **Sensitivity range:** \(P_{\mathrm{core}}/P_{\mathrm{cu}} = 0.05\) to \(0.40\)
+- **Sensitivity range:** $P_{\mathrm{core}}/P_{\mathrm{cu}} = 0.05$ to $0.40$
 
 ## 👥 Project Team
 
@@ -257,3 +257,4 @@ Suggested additions for a complete project repository:
 *Transformer energy-efficiency analysis for grid-connected photovoltaic generation.*
 
 </div>
+```[cite: 1]
